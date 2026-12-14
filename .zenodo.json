@@ -1,0 +1,31 @@
+{
+  "title": "Arkansas Geologic Area Summary and Nomenclature Review",
+  "upload_type": "dataset",
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Culpepper, Brian",
+      "affiliation": "Center for Advanced Spatial Technologies (CAST), University of Arkansas"
+    }
+  ],
+  "keywords": [
+    "geology", "Arkansas", "GIS", "geologic map",
+    "stratigraphic nomenclature", "equal-area projection", "USGS"
+  ],
+  "description": "<p>Surface area of each of the 63 geologic map units of Arkansas (62 geologic units and open water), computed in USA Contiguous Albers Equal Area Conic (ESRI:102039) from the USGS Preliminary Integrated Geologic Map Database (Open-File Report 2005-1351), itself derived from Haley and others, 1993, Geologic Map of Arkansas, 1:500,000.</p><p>Includes an interactive map and report, a standalone interactive SVG map, the full area table with a provenance header, and the ArcGIS Pro notebook used to review unit nomenclature. The review documents three symbol mismatches between the FGDC metadata and the shipped coverage, and three naming discrepancies across USGS releases of the same units.</p><p>Compiled and verified by Brian Culpepper, Center for Advanced Spatial Technologies (CAST), University of Arkansas.</p>",
+  "related_identifiers": [
+    {
+      "identifier": "https://pubs.usgs.gov/of/2005/1351/",
+      "relation": "isDerivedFrom",
+      "scheme": "url",
+      "resource_type": "publication-report"
+    },
+    {
+      "identifier": "https://services6.arcgis.com/LhLoEHpKCLq0Db4Z/arcgis/rest/services/Arkansas_Geology_WGS84/FeatureServer",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
