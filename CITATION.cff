@@ -6,7 +6,7 @@ authors:
   - given-names: Brian
     family-names: Culpepper
     affiliation: Center for Advanced Spatial Technologies (CAST), University of Arkansas
-    # orcid: "https://orcid.org/0000-0000-0000-0000"   # <- add your ORCID
+    orcid: "https://orcid.org/0000-0002-9561-4368"
 version: 1.0.0
 date-released: 2026-12-14
 license: CC-BY-4.0
