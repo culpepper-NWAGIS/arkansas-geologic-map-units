@@ -3,8 +3,8 @@
 Surface area of every geologic map unit in Arkansas, computed in an equal-area
 projection, with a unit-name review recorded alongside.
 
-**Live map and report:** https://USERNAME.github.io/REPONAME/
-**Interactive SVG map:** https://USERNAME.github.io/REPONAME/Arkansas_geology_interactive.svg
+**Live map and report:** https://culpepper-nwagis.github.io/arkansas-geologic-map-units/
+**Interactive SVG map:** https://culpepper-nwagis.github.io/arkansas-geologic-map-units/Arkansas_geology_interactive.svg
 
 Compiled and verified by **Brian Culpepper**, Center for Advanced Spatial
 Technologies (CAST), University of Arkansas, 2026.
