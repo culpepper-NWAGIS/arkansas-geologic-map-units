@@ -1,0 +1,34 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Brian Culpepper, Center for Advanced Spatial Technologies
+(CAST), University of Arkansas.
+
+This license applies to the documentation, derived tables, figures and code in
+this repository.
+
+You are free to share and adapt this material for any purpose, including
+commercially, provided you give appropriate credit, link to the license, and
+indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:           https://creativecommons.org/licenses/by/4.0/
+
+----------------------------------------------------------------------------
+UNDERLYING SOURCE DATA
+
+The geologic data this work is derived from are a work of the United States
+Government and are in the public domain:
+
+  Stoeser, D.B., and others, 2005, Preliminary Integrated Geologic Map
+  Databases for the United States - Central States - The State of Arkansas,
+  version 1.0: U.S. Geological Survey Open-File Report 2005-1351.
+
+  Haley, B.R., and others, 1993, Geologic Map of Arkansas, 1:500,000:
+  U.S. Geological Survey Special Geologic Map.
+
+The USGS source metadata states that the database is not meant to be used or
+displayed at any scale other than 1:500,000; that hardcopies using the data
+shall clearly indicate their source and describe any modifications; and that
+users shall not misrepresent the data or imply that changes were approved by
+the USGS. Those constraints travel with the source data regardless of the
+license above.

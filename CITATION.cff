@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+title: Arkansas Geologic Area Summary and Nomenclature Review
+message: If you use this work, please cite it using these metadata.
+type: dataset
+authors:
+  - given-names: Brian
+    family-names: Culpepper
+    affiliation: Center for Advanced Spatial Technologies (CAST), University of Arkansas
+    # orcid: "https://orcid.org/0000-0000-0000-0000"   # <- add your ORCID
+version: 1.0.0
+date-released: 2026-12-14
+license: CC-BY-4.0
+# doi: 10.5281/zenodo.XXXXXXX          # <- add the Zenodo concept DOI after the first release
+keywords:
+  - geology
+  - Arkansas
+  - GIS
+  - geologic map
+  - stratigraphic nomenclature
+  - equal-area projection
+  - USGS
+abstract: >-
+  Surface area of each of the 63 geologic map units of Arkansas (62 geologic
+  units and open water), computed in USA Contiguous Albers Equal Area Conic
+  (ESRI:102039) from the USGS Preliminary Integrated Geologic Map Database
+  (Open-File Report 2005-1351), itself derived from Haley and others, 1993,
+  Geologic Map of Arkansas, 1:500,000. Includes an interactive map and report,
+  a standalone interactive SVG map, the full area table with a provenance
+  header, and the ArcGIS Pro notebook used to review unit nomenclature. The
+  review documents three symbol mismatches between the FGDC metadata and the
+  shipped coverage, and three naming discrepancies across USGS releases of the
+  same units.
+references:
+  - type: map
+    title: Geologic Map of Arkansas
+    scale: 500000
+    year: 1993
+    authors:
+      - given-names: Boyd R.
+        family-names: Haley
+    publisher:
+      name: U.S. Geological Survey
+  - type: report
+    title: >-
+      Preliminary Integrated Geologic Map Databases for the United States -
+      Central States - The State of Arkansas, version 1.0
+    year: 2005
+    number: Open-File Report 2005-1351
+    url: https://pubs.usgs.gov/of/2005/1351/
+    authors:
+      - given-names: Douglas B.
+        family-names: Stoeser
+      - given-names: Gregory N.
+        family-names: Green
+    publisher:
+      name: U.S. Geological Survey

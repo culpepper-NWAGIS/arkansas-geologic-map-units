@@ -1,0 +1,262 @@
+# ============================================================================
+# ARKANSAS GEOLOGIC MAP UNITS - SURFACE AREA SUMMARY AND NOMENCLATURE REVIEW
+# ============================================================================
+# Area of each geologic map unit in the USGS Arkansas state geologic coverage,
+# computed in an equal-area projection and expressed as a share of the state,
+# with a unit-name review recorded alongside.
+# Rows: 63 map units (62 geologic units + open water). Generated 2026-12-13.
+#
+# --- SOURCE DATASET ---------------------------------------------------------
+# Stoeser, D.B., Green, G.N., Morath, L.C., Heran, W.D., Wilson, A.B.,
+#   Moore, D.W., and Van Gosen, B.S., 2005, Preliminary Integrated Geologic Map
+#   Databases for the United States - Central States: Montana, Wyoming,
+#   Colorado, New Mexico, Kansas, Oklahoma, Texas, Missouri, Arkansas, and
+#   Louisiana - The State of Arkansas, version 1.0: U.S. Geological Survey
+#   Open-File Report 2005-1351. Denver, CO.
+#   Download:  https://pubs.usgs.gov/of/2005/1351/#AR
+#
+# Original compilation (SOURCE attribute = AR001):
+#   Haley, B.R., assisted by Glick, E.E., Bush, W.V., Clardy, B.F., Stone, C.G.,
+#   Woodward, M.B., and Zachry, D.L., 1993, Geologic Map of Arkansas,
+#   1:500,000: U.S. Geological Survey Special Geologic Map.
+#   Digital version: Green, G.N., and Queen, J.E., 2003.
+#   Source map data:  https://pubs.usgs.gov/sm/arkansas/
+#
+# FGDC metadata: FGDC-STD-001-1998, metadata date 2004-10-29.
+# USGS contact of record: Gregory N. Green, ggreen@usgs.gov
+#
+# --- WHO PRODUCED AND VERIFIED THIS -----------------------------------------
+# Compiled and verified by Brian Culpepper, Center for Advanced Spatial
+# Technologies (CAST), University of Arkansas.
+#
+# Verification was performed in an ArcGIS Pro Python (arcpy) notebook,
+# review_ar_geology_nomenclature, run against the source GeoPackage on a
+# local workstation. That notebook:
+#   - copies the source layer to a NEW GeoPackage, leaving the input untouched;
+#   - resolves every SGMC_LABEL against a review table built from the USGS
+#     coding scheme and the OFR 2005-1351 FGDC metadata enumerated domains;
+#   - writes UNIT_NAME, UNIT_NAME_PUB, NOMEN_NOTE and NAME_SRC to the copy;
+#   - queries the Macrostrat public API once per unique unit name and records
+#     the result (the macrostrat_check column here);
+#   - emits an audit CSV listing every unit, its polygon count and any flag.
+#
+# The notebook run reported 63 units over 4,781 polygons with no
+# unmatched symbols. Those counts were reconciled independently against the
+# area computation that produced this file; unit-by-unit polygon counts agree
+# exactly. The unit names and notes in this file are taken from that run.
+#
+# --- WHAT NGMDB AND SGMC ARE ------------------------------------------------
+# NGMDB - the National Geologic Map Database, a congressionally mandated
+#   program of the USGS and the Association of American State Geologists. It is
+#   the national catalog of geologic maps and it maintains GEOLEX, the National
+#   Geologic Map Lexicon, which is the authoritative record of United States
+#   stratigraphic nomenclature: what a unit is properly named, who named it,
+#   and where it is recognized.  https://ngmdb.usgs.gov/
+#
+# SGMC - the State Geologic Map Compilation, the USGS effort that standardizes
+#   state geologic maps into one seamless national database. OFR 2005-1351 is
+#   the preliminary release of that effort; the current release publishes a
+#   page per unit keyed to UNIT_LINK.  https://mrdata.usgs.gov/geology/state/
+#
+# Macrostrat is an independent academic compilation (University of Wisconsin)
+#   with a public API. It is used here only as a cross-check and is NOT a
+#   nomenclature authority. GEOLEX is the system of record; anything
+#   consequential should be confirmed there.
+#
+# --- LINEAGE ----------------------------------------------------------------
+# ARgeol_dd.zip  (USGS OFR 2005-1351 download)
+#   -> argeol_dd_polygon.shp   4,781 polygons
+#      Native CRS: GCS_North_American_1927 (EPSG:4267), decimal degrees,
+#      Clarke 1866 spheroid.
+#   -> Arkansas_Geology_WGS84.gpkg  (EPSG:4326; NAD27->WGS84 via the NOAA
+#      NADCON CONUS grid, ~5 m, rather than the ~20 m gridless default)
+#   -> hosted feature service, published by CAST (served in EPSG:3857)
+#
+# The areas in this file were computed from that polygon geometry reprojected
+# to ESRI:102039. Measuring from the NAD27 shapefile and from the WGS84
+# GeoPackage was checked and gives identical results - 53,189.171 sq mi both
+# ways, with a largest per-unit difference of 0.00000 sq mi - because both
+# reach ESRI:102039 through the same datum transformation. The intermediate
+# WGS84 step is lossless for area.
+#
+# The feature service carries the same geometry but is SERVED in Web Mercator
+# (EPSG:3857), which is conformal, not equal area. Area measured directly in
+# the service's projection is wrong at Arkansas latitudes. Reproject to
+# ESRI:102039 before computing area from the service.
+#
+# --- METHOD -----------------------------------------------------------------
+# Polygons were reprojected from EPSG:4267 to ESRI:102039
+#   (USA_Contiguous_Albers_Equal_Area_Conic_USGS_version; NAD83;
+#    lat_0=23, lon_0=-96, lat_1=29.5, lat_2=45.5; units=meters)
+# and planimetric area was summed per SGMC_LABEL at full resolution
+# (no generalization). Conversions: 1 sq mi = 2,589,988.110336 sq m
+# = 2.589988110336 sq km = 640 acres.
+#
+# Totals:  mapped area     53,189.2 sq mi
+#          land            52,354.6 sq mi  (mapped area minus open water)
+#          open water         834.5 sq mi
+# For reference, the official total area of Arkansas is 53,179 sq mi; the
+# 0.02% difference reflects 1:500,000 linework fitted to the 1:100,000
+# USGS state boundary.
+#
+# --- FIELDS -----------------------------------------------------------------
+# rank                    Rank by area_sqmi, descending (1 = largest).
+# sgmc_label              SGMC map label. = orig_label + ";n", n = province
+#                         number (0 where none applies). SOURCE ATTRIBUTE.
+# unit_link               State code + sgmc_label; unique across the
+#                         conterminous U.S. compilation. SOURCE ATTRIBUTE.
+# orig_label              Unmodified map unit symbol from the source cover.
+#                         SOURCE ATTRIBUTE. Pennsylvanian symbols appear as
+#                         "&x" here; sgmc_label renders them as "PAx".
+# unit_name               Reviewed unit name. DERIVED - not a source attribute.
+# unit_name_as_published  Verbatim Enumerated_Domain_Value_Definition from the
+#                         OFR 2005-1351 Arkansas FGDC metadata. DERIVED.
+# name_source             How unit_name was arrived at: "published (expanded)",
+#                         "flagged", or "corrected". DERIVED.
+# nomenclature_note       Why unit_name departs from unit_name_as_published,
+#                         or a downstream-join warning. DERIVED.
+# macrostrat_check        Result of the Macrostrat API cross-check for this
+#                         unit name. Advisory only. DERIVED.
+# system                  Chronostratigraphic system. DERIVED; "-" for water.
+# unit_age                Geologic age as given on the source map.
+#                         SOURCE ATTRIBUTE.
+# rocktype1               Predominant lithology. SOURCE ATTRIBUTE.
+# rocktype2               Second most predominant lithology. SOURCE ATTRIBUTE;
+#                         empty where the source gives none.
+# polygons                Count of source polygons carrying this sgmc_label.
+# area_sqmi               Planimetric area, square miles (ESRI:102039).
+# area_sqkm               Same area in square kilometers.
+# area_acres              Same area in acres.
+# pct_of_mapped_area      Percent of total mapped area. Sums to 100.
+# pct_of_land             Percent of land only. Empty for the water row;
+#                         sums to 100 across the other 62 rows.
+#
+# --- NOMENCLATURE REVIEW ----------------------------------------------------
+# Six items are flagged. Items 2 through 5 concern strings published by USGS
+# and are recorded as observations for review, not as corrections to the
+# source data. Source attributes are reproduced unaltered.
+#
+# (1) SYMBOL MISMATCHES - metadata domain vs. shipped coverage.
+#     The FGDC Enumerated_Domain for orig_label lists three symbols that do
+#     not occur in argeol_dd_polygon.dbf. The coverage values are used here.
+#         metadata    coverage   unit
+#         Qd       -> Qds        Dune sand
+#         Klg      -> Kkg        Kiamichi Formation and Goodland Limestone
+#         Kls      -> Kde        De Queen Limestone
+#
+# (2) Ocj - "Carson Sh" read as Cason Shale. Current SGMC unit AROcj;0 titles
+#     it Cason Shale and the Arkansas Geological Survey uses Cason Shale
+#     throughout. Macrostrat returns "Cason Shale". Plattin Limestone has also
+#     been added: present in SGMC AROcj;0, absent from the 2005 coding scheme.
+#
+# (3) Opb - "Bigfoot Chert" read as Bigfork Chert. The Arkansas Geological
+#     Survey lists the Bigfork Chert (Middle-Late Ordovician), conformably
+#     overlying the Womble Shale and overlain by the Polk Creek Shale.
+#     Macrostrat returns "Polk Creek Shale".
+#
+# (4) Opb - CAUTION for downstream use. Current USGS SGMC unit AROpb;0
+#     corrects Bigfoot to Bigfork but renders the companion unit as
+#     "Pole Creek Shale". Polk Creek Shale is correct. Each USGS release of
+#     this unit carries one error, and they are different errors.
+#
+# (5) Smb - NO CHANGE MADE, flagged for awareness. OFR 2005-1351 reads
+#     "Missouri Mountain Sh and Blaylock Ss", which is correct. Current USGS
+#     SGMC unit ARSmb;0 reads "Baylock Sandstone". A join to SGMC on unit name
+#     rather than unit_link will miss. Macrostrat returns "Missouri Mountain
+#     Shale".
+#
+# (6) Remaining names differ from unit_name_as_published only by expanding
+#     the source abbreviations (Fm, Sh, Ls, Ss, Dm, Mbr). No stratigraphic
+#     content was changed.
+#
+# Reading macrostrat_check: "no match" is not evidence of error. Macrostrat
+# indexes formal stratigraphic names, so informal map units (Terrace deposits,
+# Alluvial deposits, Cretaceous rocks, Igneous rocks) correctly return no
+# match, and "skipped" marks units not worth querying (water, alluvium, loess,
+# gravel). A match on a bare root ("Atoka", "Trinity") confirms the name exists
+# but not the full unit string.
+#
+# --- USE CONSTRAINTS (from the source metadata) -----------------------------
+# This database is not meant to be used or displayed at any scale other than
+# 1:500,000. Hardcopies using these data shall clearly indicate their source;
+# if the data have been modified, the modifications must be described. Do not
+# misrepresent the data or imply that changes were approved by the USGS.
+# The source report is preliminary and has not been reviewed for conformity
+# with USGS editorial standards nor with the North American stratigraphic
+# codes. Access constraints: none.
+#
+# Water bodies are coded as water in the source coverage, and the geologic
+# units underlying them are NOT included. pct_of_land therefore describes
+# mapped bedrock and surficial units, not a reconstruction of concealed units.
+#
+# --- READING THIS FILE ------------------------------------------------------
+# Every line above begins with "#". To load only the data table:
+#   pandas:  pd.read_csv(path, comment="#")
+#   R:       read.csv(path, comment.char="#")
+#   Excel:   Data > From Text/CSV, then delete the leading comment rows
+#   ogr2ogr: use the companion file ..._data_only.csv
+# ============================================================================
+rank,sgmc_label,unit_link,orig_label,unit_name,unit_name_as_published,name_source,nomenclature_note,macrostrat_check,system,unit_age,rocktype1,rocktype2,polygons,area_sqmi,area_sqkm,area_acres,pct_of_mapped_area,pct_of_land
+1,Qt;0,ARQt;0,Qt,Terrace deposits,Terrace deposits,published (expanded),,no match for 'Terrace deposits',Quaternary,Late Pleistocene,alluvial terrace,,633,9828.982,25456.947,6290548.5,18.4793,18.7739
+2,Qso;0,ARQso;0,Qso,Alluvial deposits,Alluvial deposits,published (expanded),,no match for 'Alluvial deposits',Quaternary,Holocene,alluvium,,73,4527.032,11724.958,2897300.2,8.5112,8.6469
+3,Qal;0,ARQal;0,Qal,Alluvium,Alluvium,published (expanded),,skipped,Quaternary,Holocene,alluvium,,108,4042.674,10470.476,2587311.1,7.6006,7.7217
+4,PAa;0,ARPAa;0,&a,"Atoka Formation, undivided","Atoka Fm, undivided",published (expanded),,match: Atoka,Pennsylvanian,Middle Pennsylvanian- Atokan,sandstone,shale,165,3177.122,8228.707,2033357.9,5.9732,6.0685
+5,Qcm;0,ARQcm;0,Qcm,Alluvium,Alluvium,published (expanded),,skipped,Quaternary,Holocene,alluvium,,99,3159.274,8182.482,2021935.4,5.9397,6.0344
+6,Mb;0,ARMb;0,Mb,Boone Formation,Boone Fm,published (expanded),,match: Boone; Boone Creek Limestone,Mississippian,Early Mississippian- Meramecian to Osagean,limestone,chert,270,2650.407,6864.522,1696260.2,4.983,5.0624
+7,Tc;0,ARTc;0,Tc,Claiborne Group,Claiborne Group,published (expanded),,match: Claiborne,Tertiary,Middle Eocene,sand,clay or mud,56,2471.194,6400.363,1581564.1,4.646,4.7201
+8,PAbh;0,ARPAbh;0,&bh,Bloyd Shale and Prairie Grove Member of Hale Formation,Bloyd Sh and Prairie Grove Mbr of Hale Fm,published (expanded),,match: Bloyd; Bloyd Shale,Pennsylvanian,Middle Pennsylvanian- Morrowan,sandstone,shale,142,2197.428,5691.312,1406353.9,4.1313,4.1972
+9,Ocjc;0,AROcjc;0,Ocjc,Cotter and Jefferson City Dolomites,Cotter and Jefferson City Dm,published (expanded),,match: Cotter Dolomite,Ordovician,Early Ordovician,dolostone (dolomite),chert,83,2026.621,5248.925,1297037.6,3.8102,3.8709
+10,Ms;0,ARMs;0,Ms,Stanley Shale,Stanley Sh,published (expanded),,match: Stanley; Stanley Brook Granite; Stanley Granite; Stanley Limestone,Mississippian,Early Mississippian,shale,sandstone,47,1999.317,5178.208,1279563.0,3.7589,3.8188
+11,PAau;0,ARPAau;0,&au,"Atoka Formation, upper part","Atoka Fm, upper part",published (expanded),,match: Atoka,Pennsylvanian,Middle Pennsylvanian- Atokan,sandstone,shale,22,1370.355,3549.203,877027.3,2.5764,2.6174
+12,Tw;0,ARTw;0,Tw,Wilcox Group,Wilcox Group,published (expanded),,match: Wilcox,Tertiary,Early Eocene,sand,silt,63,1311.846,3397.665,839581.3,2.4664,2.5057
+13,Ose;0,AROse;0,Ose,St. Peter Sandstone and Everton Formation,St. Peter Ss and Everton Fm,published (expanded),,no match for 'St. Peter',Ordovician,Middle Ordovician,sandstone,dolostone (dolomite),282,1239.37,3209.954,793196.9,2.3301,2.3673
+14,PAal;0,ARPAal;0,&al,"Atoka Formation, lower part","Atoka Fm, lower part",published (expanded),,match: Atoka,Pennsylvanian,Middle Pennsylvanian- Atokan,sandstone,shale,25,1038.366,2689.356,664554.4,1.9522,1.9833
+15,PAj;0,ARPAj;0,&j,Jackfork Sandstone,Jackfork Ss,published (expanded),,match: Jackfork; Jackfork Sandstone,Pennsylvanian,Early Pennsylvanian- Morrowan,sandstone,shale,54,1035.029,2680.712,662418.4,1.9459,1.977
+16,PAam;0,ARPAam;0,&am,"Atoka Formation, middle part","Atoka Fm, middle part",published (expanded),,match: Atoka,Pennsylvanian,Middle Pennsylvanian- Atokan,sandstone,shale,22,1009.036,2613.392,645783.2,1.8971,1.9273
+17,Mpfb;0,ARMpfb;0,Mpfb,"Pitkin Limestone, Fayetteville Shale and Batesville Sandstone","Pitkin Ls, Fayetteville Sh, and Batesville Ss",published (expanded),,match: Pitkin Limestone,Mississippian,Late Mississippian- Chesterian,sandstone,shale,200,910.603,2358.451,582786.0,1.712,1.7393
+18,water;0,ARwater;0,H2O,Water,Water,published (expanded),,skipped,-,,water,,411,834.531,2161.425,534099.7,1.569,
+19,Tj;0,ARTj;0,Tj,Jackson Group,Jackson Group,published (expanded),,match: Jackson Bluff; Jackson Fork; Jackson Peaks Granite; Jackson Summit,Tertiary,Late Eocene,mixed clastic/carbonate,silt,31,824.661,2135.863,527783.3,1.5504,1.5751
+20,PAhc;0,ARPAhc;0,&hc,Cane Hill Member of Hale Formation,Cane Hill Mbr of Hale Fm,published (expanded),,no match for 'Cane Hill Member of Hale',Pennsylvanian,Early Pennsylvanian- Morrowan,sandstone,siltstone,172,714.61,1850.831,457350.2,1.3435,1.3649
+21,Op;0,AROp;0,Op,Powell Dolomite,Powell Dolomite,published (expanded),,match: Powell; Powell Coal; Powell Dolomite; Powell Limestone,Ordovician,Early Ordovician,dolostone (dolomite),shale,197,644.206,1668.486,412291.8,1.2112,1.2305
+22,PAma;0,ARPAma;0,&ma,McAlester Formation,McAlester Fm,published (expanded),,match: McAlester; McAlester Shale,Pennsylvanian,Middle Pennsylvanian- Des Moinesian,shale,sandstone,31,632.264,1637.557,404649.2,1.1887,1.2077
+23,Ow;0,AROw;0,Ow,Womble Shale,Womble Sh,published (expanded),,match: Womble; Womble Shale; Womblealla Rhyolite,Ordovician,Middle Ordovician,shale,limestone,102,450.974,1168.017,288623.3,0.8479,0.8614
+24,PAhs;0,ARPAhs;0,&hs,Hartshorne Sandstone,Hartshorne Ss,published (expanded),,match: Hartshorne; Hartshorne Sandstone,Pennsylvanian,Middle Pennsylvanian- Des Moinesian,sandstone,shale,62,438.417,1135.495,280587.0,0.8243,0.8374
+25,Qds;0,ARQds;0,Qds,Dune sand,Dune Sand,flagged,"SYMBOL MISMATCH: FGDC Enumerated_Domain lists ""Qd""; coverage carries ""Qds"".",no match for 'Dune sand',Quaternary,Late Pleistocene,dune sand,,41,362.372,938.539,231918.1,0.6813,0.6921
+26,Qss;0,ARQss;0,Qss,Silt and sand,Silt and sand,published (expanded),,match: Silt Dam Monzogranite; Siltstone,Quaternary,Early Pleistocene,silt,sand,2,348.705,903.143,223171.4,0.6556,0.666
+27,MDa;0,ARMDa;0,MDa,Arkansas Novaculite,Arkansas Novaculite,published (expanded),,match: Arkansas Novaculite; Arkansas coal,Mississippian-Devonian,Early Mississippian to Late Devonian,novaculite,shale,144,292.963,758.77,187496.2,0.5508,0.5596
+28,PAsv;0,ARPAsv;0,&sv,Savanna Formation,Savanna Fm,published (expanded),,match: Savanna; Savanna Sandstone,Pennsylvanian,Late Pennsylvanian- Des Moinesian,shale,sandstone,14,290.856,753.315,186148.1,0.5468,0.5556
+29,Tm;0,ARTm;0,Tm,Midway Group,Midway Group,published (expanded),,match: Midway; Midway Creek Granodiorite; Midway Granite,Tertiary,Paleocene,clay or mud,mixed clastic/carbonate,35,287.82,745.45,184204.8,0.5411,0.5498
+30,Opb;0,AROpb;0,Opb,Polk Creek Shale and Bigfork Chert,Polk Creek Sh and Bigfoot Chert,corrected,"CORRECTED: OFR reads ""Bigfoot Chert""; Bigfork Chert per Arkansas Geological Survey. CAUTION: USGS SGMC AROpb;0 fixes Bigfork but reads ""Pole Creek Shale""; Polk Creek is correct. Each USGS release carries a different error.",match: Polk Creek; Polk Creek Shale,Ordovician,Late Ordovician to Middle Ordovician,chert,shale,85,282.804,732.459,180994.5,0.5317,0.5402
+31,Ocj;0,AROcj;0,Ocj,"Cason Shale, Fernvale Limestone, Kimmswick Limestone, Plattin Limestone and Joachim Dolomite","Carson Sh, Fernvale Ls, Kimmswick Ls, and Joachim Dm",corrected,"CORRECTED: OFR reads ""Carson Sh""; Cason Shale per USGS SGMC AROcj;0 and Arkansas Geological Survey. Plattin Limestone added - present in SGMC AROcj;0, absent from the 2005 coding scheme.",match: Cason Shale,Ordovician,Late Ordovician to Middle Ordovician,limestone,shale,159,247.83,641.877,158611.3,0.4659,0.4734
+32,Kto;0,ARKto;0,Kto,Tokio Formation,Tokio Fm,published (expanded),,match: Tokio; Tokio Sand,Cretaceous,Late Cretaceous,clay or mud,sand,35,235.124,608.968,150479.2,0.4421,0.4491
+33,Kt;0,ARKt;0,Kt,Trinity Group,Trinity Group,published (expanded),,match: Trinity; Trinity Hill; Trinity Peninsula; Trinity Sand,Cretaceous,Early Cretaceous,sand,mixed clastic/carbonate,90,230.441,596.838,147481.9,0.4332,0.4402
+34,PAjv;0,ARPAjv;0,&jv,Johns Valley Shale,Johns Valley Sh,published (expanded),,match: Johns Valley Shale,Pennsylvanian,Early Pennsylvanian- Morrowan,shale,sandstone,30,203.407,526.822,130180.6,0.3824,0.3885
+35,Kn;0,ARKn;0,Kn,Nacatoch Sand,Nacatoch Sand,published (expanded),,match: Nacatoch; Nacatoch Sand,Cretaceous,Late Cretaceous,sand,limestone,13,194.231,503.055,124307.6,0.3652,0.371
+36,Smb;0,ARSmb;0,Smb,Missouri Mountain Shale and Blaylock Sandstone,Missouri Mountain Sh and Blaylock Ss,flagged,"NO CHANGE. OFR 2005-1351 is correct. Flagged because current USGS SGMC unit ARSmb;0 reads ""Baylock Sandstone"" - a name-based join to SGMC will miss.",match: Missouri Mountain; Missouri Mountain Shale; Missouri Mountain Slate,Silurian,Late Silurian,sandstone,shale,131,142.475,369.01,91184.3,0.2679,0.2721
+37,Ql;0,ARQl;0,Ql,Loess,Loess,published (expanded),,skipped,Quaternary,Early Pleistocene,loess,,11,141.796,367.25,90749.4,0.2666,0.2708
+38,Om;0,AROm;0,Om,Mazarn Shale,Mazarn Sh,published (expanded),,match: Mazarn Shale,Ordovician,Early Ordovician,shale,sandstone,51,126.686,328.116,81079.1,0.2382,0.242
+39,Kad;0,ARKad;0,Kad,Arkadelphia Marl,Arkadelphia Marl,published (expanded),,match: Arkadelphia; Arkadelphia Marl,Cretaceous,Late Cretaceous,mixed clastic/carbonate,clay or mud,13,126.55,327.764,80992.3,0.2379,0.2417
+40,Kb;0,ARKb;0,Kb,Brownstown Marl,Brownstown Marl,published (expanded),,match: Brownstown; Brownstown Hills Sandstone; Brownstown Marl; Brownstown Sandstone,Cretaceous,Late Cretaceous,mixed clastic/carbonate,sand,28,125.64,325.407,80409.7,0.2362,0.24
+41,Ob;0,AROb;0,Ob,Blakely Sandstone,Blakely Ss,published (expanded),,match: Blakely; Blakely Harbor; Blakely Sandstone,Ordovician,Middle Ordovician to Early Ordovician,shale,sandstone,57,119.82,310.333,76685.1,0.2253,0.2289
+42,MDcp;0,ARMDcp;0,MDcp,"Chattanooga Shale, Clifty Limestone and Penters Chert","Chattanooga Sh, Clifty Ls, and Penters Chert",published (expanded),,match: Chattanooga; Chattanooga Shale,Mississippian-Devonian,Early Mississippian to Early Devonian,shale,limestone,119,112.735,291.982,72150.3,0.212,0.2153
+43,Kw;0,ARKw;0,Kw,Woodbine Formation,Woodbine Fm,published (expanded),,match: Woodbine; Woodbine Basalt; Woodbine Sand,Cretaceous,Late Cretaceous,volcanic rock (aphanitic),sand,9,101.812,263.692,65159.6,0.1914,0.1945
+44,Qat;0,ARQat;0,Qat,Alluvium and terrace deposits,Alluvium and terrace deposits,published (expanded),,skipped,Quaternary,Holocene to Pleistocene,alluvium,alluvial terrace,10,74.746,193.591,47837.5,0.1405,0.1428
+45,Ko;0,ARKo;0,Ko,Ozan Formation,Ozan Fm,published (expanded),,match: Ozan,Cretaceous,Late Cretaceous,mixed clastic/carbonate,,12,74.561,193.113,47719.3,0.1402,0.1424
+46,Mr;0,ARMr;0,Mr,Ruddell Shale,Ruddell Sh,published (expanded),,no match for 'Ruddell',Mississippian,Late Mississippian- Chesterian,shale,,34,70.044,181.413,44828.2,0.1317,0.1338
+47,Km;0,ARKm;0,Km,Marlbrook Marl,Marlbrook Marl,published (expanded),,match: Marlbrook; Marlbrook Marl,Cretaceous,Late Cretaceous,mixed clastic/carbonate,,4,69.636,180.356,44567.0,0.1309,0.133
+48,Kr;0,ARKr;0,Kr,Cretaceous rocks,Cretaceous rocks,published (expanded),,no match for 'Cretaceous rocks',Cretaceous,Cretaceous,clastic,carbonate,31,54.754,141.813,35042.7,0.1029,0.1046
+49,Qsg;0,ARQsg;0,Qsg,Sand and gravel,Sand and gravel,published (expanded),,match: Sand Bridge; Sand Hill Gneiss; Sand Pile; Sandersville Limestone,Quaternary,Early Pleistocene,sand,gravel,15,51.244,132.721,32796.2,0.0963,0.0979
+50,Mm;0,ARMm;0,Mm,Moorefield Formation,Moorefield Fm,published (expanded),,match: Moorefield,Mississippian,Late Mississippian- Meramecian,shale,limestone,21,48.083,124.534,30773.1,0.0904,0.0918
+51,Ksc;0,ARKsc;0,Ksc,Sand and clay,Sand and clay,published (expanded),,match: Sand Bridge; Sand Hill Gneiss; Sand Pile; Sandersville Limestone,Cretaceous,Cretaceous,sand,clay or mud,75,44.764,115.939,28649.2,0.0842,0.0855
+52,Ocm;0,AROcm;0,Ocm,Crystal Mountain Sandstone,Crystal Mountain Ss,published (expanded),,match: Crystal Mountain Sandstone,Ordovician,Early Ordovician,sandstone,shale,8,42.136,109.131,26966.8,0.0792,0.0805
+53,Ks;0,ARKs;0,Ks,Saratoga Chalk,Saratoga Chalk,published (expanded),,match: Saratoga; Saratoga Chalk; Saratoga Marl; Saratoga Springs,Cretaceous,Late Cretaceous,limestone,sand,13,41.014,106.225,26248.9,0.0771,0.0783
+54,Kde;0,ARKde;0,Kde,De Queen Limestone,De Queen Ls,flagged,"SYMBOL MISMATCH: FGDC Enumerated_Domain lists ""Kls""; coverage carries ""Kde"".",match: De Queen Limestone,Cretaceous,Early Cretaceous,limestone,,8,24.133,62.504,15445.0,0.0454,0.0461
+55,Oc;0,AROc;0,Oc,Collier Shale,Collier Sh,published (expanded),,match: Collier; Collier Butte Diorite; Collier Shale; Colliers Coal Measures,Ordovician,Early Ordovician,shale,limestone,4,20.416,52.878,13066.3,0.0384,0.039
+56,Kdi;0,ARKdi;0,Kdi,Dierks Limestone,Dierks Ls,published (expanded),,match: Dierks Limestone,Cretaceous,Early Cretaceous,limestone,,15,19.666,50.935,12586.2,0.037,0.0376
+57,Ki;0,ARKi;0,Ki,Igneous rocks,Igneous rocks,published (expanded),,no match for 'Igneous rocks',Cretaceous,Cretaceous,alkalic intrusive rock,nepheline syenite,21,17.416,45.107,11146.3,0.0327,0.0333
+58,Slsb;0,ARSlsb;0,Slsb,"Lafferty, St. Clair and Brassfield Limestones","Lafferty, St. Clair, and Brassfield Lms",published (expanded),,match: Lafferty Limestone,Silurian,Late Silurian to Early Silurian,limestone,mudstone,51,12.531,32.455,8019.9,0.0236,0.0239
+59,Tg;0,ARTg;0,Tg,Gravel,Gravel,published (expanded),,skipped,Tertiary,Tertiary,gravel,,33,10.097,26.151,6462.2,0.019,0.0193
+60,Ka;0,ARKa;0,Ka,Annona Chalk,Annona Chalk,published (expanded),,match: Annona; Annona Chalk,Cretaceous,Late Cretaceous,limestone,,2,3.984,10.32,2550.0,0.0075,0.0076
+61,PAby;0,ARPAby;0,&by,Boggy Formation,Boggy Fm,published (expanded),,match: Boggy; Boggy Creek Sandstone; Boggy Hole Gneiss; Boggy Plain Granitic Complex,Pennsylvanian,Late Pennsylvanian- Des Moinesian,shale,sandstone,2,0.864,2.237,552.7,0.0016,0.0016
+62,Kkg;0,ARKkg;0,Kkg,Kiamichi Formation and Goodland Limestone,Kiamichi Fm and Goodland Ls,flagged,"SYMBOL MISMATCH: FGDC Enumerated_Domain lists ""Klg""; coverage carries ""Kkg"".",match: Kiamichi; Kiamichi Clay; Kiamichi Shale,Cretaceous,Early Cretaceous,mixed clastic/carbonate,carbonate,2,0.636,1.647,406.9,0.0012,0.0012
+63,PZi;0,ARPZi;0,Pzi,Olistoliths of metagabbro and soapstone-serpentine,Olistoliths of Metagabbro and Soapstone-Serpentine,published (expanded),,no match for 'Olistoliths of metagabbro',Paleozoic,Paleozoic,gabbro,serpentinite,3,0.059,0.152,37.7,0.0001,0.0001
