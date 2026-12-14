@@ -1,5 +1,7 @@
 # Arkansas Geologic Area Summary and Nomenclature Review
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25215489.svg)](https://doi.org/10.5281/zenodo.25215489)
+
 Surface area of every geologic map unit in Arkansas, computed in an equal-area
 projection, with a unit-name review recorded alongside.
 
@@ -153,11 +155,12 @@ full-resolution polygons**, never from the drawn shapes.
 
 ## Citing this work
 
-Replace the placeholder once the first release is archived:
+> Culpepper, B., 2026, *Arkansas Geologic Area Summary and Nomenclature
+> Review* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25215489
 
-> Culpepper, B., 2026, *Arkansas Geologic Map Units — Area Summary and
-> Nomenclature Review* (Version 1.0.0) [Data set]. Zenodo.
-> https://doi.org/10.5281/zenodo.XXXXXXX
+That is the concept DOI: it always resolves to the most recent version.
+To cite a specific release instead, use that version's own DOI, listed in
+the Versions panel of the Zenodo record.
 
 `CITATION.cff` drives GitHub's "Cite this repository" button;
 `.zenodo.json` drives the Zenodo record.

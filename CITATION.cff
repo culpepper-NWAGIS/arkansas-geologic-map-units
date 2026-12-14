@@ -7,10 +7,10 @@ authors:
     family-names: Culpepper
     affiliation: Center for Advanced Spatial Technologies (CAST), University of Arkansas
     orcid: "https://orcid.org/0000-0002-9561-4368"
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-14
 license: CC-BY-4.0
-# doi: 10.5281/zenodo.XXXXXXX          # <- add the Zenodo concept DOI after the first release
+doi: 10.5281/zenodo.25215489
 keywords:
   - geology
   - Arkansas
