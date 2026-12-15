@@ -6,6 +6,7 @@ Surface area of every geologic map unit in Arkansas, computed in an equal-area
 projection, with a unit-name review recorded alongside.
 
 **Live map and report:** https://culpepper-nwagis.github.io/arkansas-geologic-map-units/
+**Compact version, for embedding:** https://culpepper-nwagis.github.io/arkansas-geologic-map-units/embed.html
 **Interactive SVG map:** https://culpepper-nwagis.github.io/arkansas-geologic-map-units/Arkansas_geology_interactive.svg
 
 Compiled and verified by **Brian Culpepper**, Center for Advanced Spatial
@@ -34,12 +35,14 @@ to a 1:100,000 state boundary.
 | Path | What it is |
 | --- | --- |
 | `index.html` | **Arkansas Geologic area summary** — interactive report: zoomable map, geologic column, sortable table of all 63 units. Self-contained, no build step. |
+| `embed.html` | The same map and table in a compact layout for embedding: five-column table that fits without horizontal scroll, source and method notes moved onto tabs. Built for an ArcGIS StoryMap iframe. |
 | `Arkansas_geology_interactive.svg` | Standalone interactive map: map tips, pan/zoom, clickable units, geologic column. Opens in any browser. |
 | `data/AR_geology_unit_areas_102039.csv` | The full table, with a provenance header describing source, method, fields and findings. |
 | `data/AR_geology_unit_areas_102039_data_only.csv` | The same rows with no comment header, for tools that cannot skip comments (ogr2ogr, ArcGIS table import). |
 | `scripts/review_ar_geology_nomenclature.ipynb` | ArcGIS Pro (arcpy) notebook that performs the nomenclature review and writes the audit. |
 | `scripts/review_ar_geology_nomenclature.py` | The same routine as a script. |
 | `scripts/review_ar_geology_onecell.py` | Single-cell version for pasting into one Pro notebook cell. |
+| `scripts/compare_ar_geology_1993_vs_1976.py` | Single-cell Pro notebook script that checks this 1993 dataset against another vintage — polygon counts, attribute schema, unit sets and equal-area totals. Read-only; normalizes the `;n` province suffix so differing label conventions do not read as differing content. |
 
 ## Data sources
 
